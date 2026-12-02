@@ -11,7 +11,7 @@ let inputFile = args[0];
 if (!inputFile) {
     console.error(usage);
     process.exit(1);
-};
+}
 let outputFile = args[1] || `${inputFile.substring(0, inputFile.length - path.extname(inputFile).length)}.rom`;
 
 let bmp = fs.readFileSync(inputFile);
@@ -42,7 +42,7 @@ full.forEach((value, index) => {
         let row = Math.floor(i / 2944);
         let col = (i >> 5) % 92;
         romFull[col * 3072 + (row << 5) + (i & 31)] = ~value;
-    };
+    }
 });
 
 let rom = Buffer.concat([romQuarter, romHalf, romFull]);

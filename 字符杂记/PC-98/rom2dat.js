@@ -11,7 +11,7 @@ let inputFile = args[0];
 if (!inputFile) {
     console.error(usage);
     process.exit(1);
-};
+}
 let outputFile = args[1] || `${inputFile.substring(0, inputFile.length - path.extname(inputFile).length)}.dat`;
 
 let rom = fs.readFileSync(inputFile);
